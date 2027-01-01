@@ -2,7 +2,7 @@ services:
   - type: web
     name: cozy-river-lodge
     runtime: static
-    buildCommand: python3 build.py
+    buildCommand: sha256sum --quiet -c assets.sha256
     staticPublishPath: ./public
     domains:
       - cozy-river-lodge.samertall.com
