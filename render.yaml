@@ -2,6 +2,6 @@ services:
   - type: web
     name: cozy-river-lodge
     runtime: static
-    buildCommand: sha256sum --quiet -c assets.sha256
+    buildCommand: test -s public/index.html && test -s public/main.js && sha256sum --quiet -c assets.sha256
     staticPublishPath: ./public
     # Cloudflare handles the public hostname via cozy-river-lodge-origin.
