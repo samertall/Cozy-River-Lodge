@@ -1,0 +1,23 @@
+name: Store verified lodge assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snapshot.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py && sha256sum --quiet -c assets.sha256
+      - name: Commit the static files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Store lodge models, lighting, materials, photos and libraries'
+          git push origin HEAD:main
