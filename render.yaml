@@ -4,5 +4,4 @@ services:
     runtime: static
     buildCommand: sha256sum --quiet -c assets.sha256
     staticPublishPath: ./public
-    domains:
-      - cozy-river-lodge.samertall.com
+    # Cloudflare handles the public hostname via cozy-river-lodge-origin.
